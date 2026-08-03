@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 async function seedDatabase() {
-    console.log('⚡ Starting Complete POS Database Initialization and Seeding...');
+    console.log(' Starting Complete POS Database Initialization and Seeding...');
     const dbName = process.env.DB_NAME || 'pos_management_db';
 
     // Step 1: Connect to MySQL root to check/create database
@@ -16,10 +16,10 @@ async function seedDatabase() {
             password: process.env.DB_PASSWORD || ''
         });
         await rootConn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
-        console.log(`✅ Database '${dbName}' verified.`);
+        console.log(` Database '${dbName}' verified.`);
         await rootConn.end();
     } catch (err) {
-        console.error('❌ Failed to connect to MySQL server:', err.message);
+        console.error(' Failed to connect to MySQL server:', err.message);
         process.exit(1);
     }
 
@@ -42,7 +42,7 @@ async function seedDatabase() {
         for (const table of tablesToDrop) {
             await connection.query(`DROP TABLE IF EXISTS ${table};`);
         }
-        console.log('✅ Cleared existing database tables.');
+        console.log(' Cleared existing database tables.');
 
         const schemaFiles = [
             '01_platform_security.sql',
@@ -62,7 +62,7 @@ async function seedDatabase() {
                 for (const statement of statements) {
                     await connection.query(statement);
                 }
-                console.log(`  📄 Applied Schema: ${file}`);
+                console.log(`\Applied Schema: ${file}`);
             }
         }
 
@@ -89,7 +89,7 @@ async function seedDatabase() {
                 [p.name, p.cycle, p.price, p.min_b, p.max_b]
             );
         }
-        console.log('📦 Subscription Plans Seeded.');
+        console.log(' Subscription Plans Seeded.');
 
         // 3. Seed Default Tenants (Stores)
         const sampleStores = [
@@ -106,7 +106,7 @@ async function seedDatabase() {
                 [store.name, store.desc, store.status]
             );
         }
-        console.log('🏪 Stores/Tenants Seeded.');
+        console.log(' Stores/Tenants Seeded.');
 
         // 4. Seed Role for Tenant 1
         const [roleResult] = await connection.query(
@@ -165,9 +165,9 @@ async function seedDatabase() {
              VALUES (1, 1, 'Suspended Store', 'Store', '{"target": "ElectroMart", "reason": "Payment failed after grace period"}', '192.168.2.30')`
         );
 
-        console.log('🎉 Database Initialization & Seeding Completed Successfully!');
+        console.log(' Database Initialization & Seeding Completed Successfully!');
     } catch (err) {
-        console.error('❌ Error during seeding:', err);
+        console.error(' Error during seeding:', err);
     } finally {
         connection.release();
         process.exit(0);
