@@ -16,7 +16,7 @@ const approvalController = {
     async processApproval(req, res, next) {
         try {
             const { id } = req.params;
-            const { action } = req.body; // 'approve' or 'reject'
+            const { action } = req.body; 
             res.json({
                 success: true,
                 message: `Approval item ${id} was ${action}d successfully.`

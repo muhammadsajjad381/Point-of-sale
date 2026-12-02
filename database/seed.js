@@ -8,7 +8,7 @@ async function seedDatabase() {
     console.log(' Starting Complete POS Database Initialization and Seeding...');
     const dbName = process.env.DB_NAME || 'pos_management_db';
 
-    // Step 1: Connect to MySQL root to check/create database
+    
     try {
         const rootConn = await mysql.createConnection({
             host: process.env.DB_HOST || 'localhost',
@@ -23,7 +23,6 @@ async function seedDatabase() {
         process.exit(1);
     }
 
-    // Step 2: Connect pool
     const db = require('../config/database');
     const connection = await db.getConnection();
 
@@ -68,7 +67,7 @@ async function seedDatabase() {
 
         await connection.query('SET FOREIGN_KEY_CHECKS = 1;');
 
-        // 1. Seed Super Admin
+       
         const saPasswordHash = await bcrypt.hash('SuperAdmin123!', 10);
         await connection.query(
             `INSERT INTO super_admins (full_name, email, password_hash, status) VALUES (?, ?, ?, 'active')`,
@@ -76,7 +75,7 @@ async function seedDatabase() {
         );
         console.log('👤 Super Admin Seeded: admin@pos.com / SuperAdmin123!');
 
-        // 2. Seed Subscription Plans
+       
         const plans = [
             { name: 'Starter', cycle: 'monthly', price: 15.00, min_b: 1, max_b: 2 },
             { name: 'Growth', cycle: 'monthly', price: 25.00, min_b: 1, max_b: 5 },
@@ -91,7 +90,7 @@ async function seedDatabase() {
         }
         console.log(' Subscription Plans Seeded.');
 
-        // 3. Seed Default Tenants (Stores)
+      
         const sampleStores = [
             { name: "Primora Store", desc: "Main Flagship Store", status: "active" },
             { name: "ElectroMart", desc: "Electronics Retail", status: "suspended" },
@@ -108,13 +107,13 @@ async function seedDatabase() {
         }
         console.log(' Stores/Tenants Seeded.');
 
-        // 4. Seed Role for Tenant 1
+      
         const [roleResult] = await connection.query(
             `INSERT INTO roles (tenant_id, name, is_system) VALUES (1, 'Admin', 1)`
         );
         const adminRoleId = roleResult.insertId;
 
-        // 5. Seed Tenant Branch & Admin User
+      
         const [branchResult] = await connection.query(
             `INSERT INTO branches (tenant_id, name, address, phone, is_active, status) VALUES (1, 'Main Branch', 'Downtown 123, City', '+923001234567', 1, 'approved')`
         );
@@ -128,13 +127,12 @@ async function seedDatabase() {
         );
         console.log('👤 Tenant Admin Seeded: tenant@pos.com / Tenant123!');
 
-        // 6. Seed Subscription for Tenant 1
+      
         await connection.query(
             `INSERT INTO tenant_subscriptions (tenant_id, plan_id, branch_count, billing_cycle, status, current_period_start, current_period_end)
              VALUES (1, 1, 1, 'monthly', 'active', CURDATE(), DATE_ADD(CURDATE(), INTERVAL 1 MONTH))`
         );
 
-        // 7. Seed Sample Categories & Products for Tenant 1
         const [catResult] = await connection.query(
             `INSERT INTO categories (tenant_id, name, description) VALUES (1, 'General Electronics', 'Gadgets and Electronics')`
         );
@@ -153,13 +151,13 @@ async function seedDatabase() {
             [branchId, prodId]
         );
 
-        // 8. Seed POS Register for Tenant 1
+       
         await connection.query(
             `INSERT INTO pos_registers (tenant_id, branch_id, name, status) VALUES (1, ?, 'Register 01', 'active')`,
             [branchId]
         );
 
-        // 9. Seed Audit Logs
+        
         await connection.query(
             `INSERT INTO audit_logs (tenant_id, super_admin_id, action, entity_type, payload, ip_address)
              VALUES (1, 1, 'Suspended Store', 'Store', '{"target": "ElectroMart", "reason": "Payment failed after grace period"}', '192.168.2.30')`

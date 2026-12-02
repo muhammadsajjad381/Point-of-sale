@@ -1,5 +1,5 @@
 module.exports = function errorHandler(err, req, res, next) {
-    console.error('🔥 Server Error:', err.stack || err.message);
+    console.error(' Server Error:', err.stack || err.message);
     const statusCode = res.statusCode !== 200 ? res.statusCode : 500;
     res.status(statusCode).json({
         success: false,

@@ -4,10 +4,10 @@ const superAdminController = require('../controllers/superAdminController');
 const branchController = require('../controllers/branchController');
 const superAdminAuth = require('../middlewares/superAdminAuth.middleware');
 
-// Protect all super admin endpoints
+
 router.use(superAdminAuth);
 
-// Dashboard stats
+
 router.get('/dashboard', superAdminController.getDashboardStats);
 
 // Stores management

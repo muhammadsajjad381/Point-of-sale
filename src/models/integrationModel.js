@@ -18,7 +18,7 @@ const IntegrationModel = {
 
         const [rows] = await db.query(query, params);
         if (rows.length === 0) {
-            // Mock fallback if empty for display
+            
             return [
                 { id: 1, store: "GreenPlus Pharmacy", integration: "Inventory → E-Commerce", lastSync: "8 mins ago", status: "Delayed", action: "Retry" },
                 { id: 2, store: "SuperMart One", integration: "Products → E-Commerce", lastSync: "2 mins ago", status: "Healthy", action: "View Logs" },
